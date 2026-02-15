@@ -1,0 +1,150 @@
+危险模式
+claude --dangerously-skip-permissions
+
+启动时输入命令 “claude --dangerously-skip-permissions”，自动开启 “Bypassing Permissions” 模式，右下角会显示黄色提示，自动同意所有权限请求。
+为避免重复输入长命令，可在 “~/.zshrc” 文件中添加别名：alias claude='claude --dangerously-skip-permissions'，保存后执行 “source ~/.zshrc” 或重启终端，后续直接输入 “claude” 即可生效。
+
+#
+按下井号键，就能快速把常用指令片段存进Claude的记忆库，通过这种方法告诉 Claude Code 一些关键信息，这些信息会被永久记录在项目的 Claude.md 文件或全局配置文件中，成为 AI 在处理这个项目所有请求时的基础知识，无需重复告知。
+
+！
+在任何你想执行的终端命令前加上 !，例如 !ls -l，Claude Code 会直接在当前环境下执行它，并将结果输出到对话中。这个结果也会成为AI的临时上下文，方便它理解操作后的环境变化。
+
+
+命令/标志 功能描述  示例用法
+claude                           # 启动标准交互式 REPL 环境
+claude "帮我修复这个 bug"         # 一次性命令执行
+claude -c                        # 继续上次对话
+claude update                    # 更新客户端（镜像站更新需重新运行下载命令）
+claude mcp                       # 启动 mcp 向导，进入模型上下文协议（MCP）服务器配置
+claude -p "check for errors"     # -p, --print 打印响应结果后退出，不进入交互模式
+claude --continue                # -c, --continue 继续当前目录中最近的一次对话
+claude --add-dir ../lib ../apps  # --add-dir   添加额外的工作目录供 Claude 访问 
+claude --model sonnet            # --model  指定当前会话使用的模型（如 sonnet 或 opus）
+claude --verbose                 # --verbose   启用详细日志记录，显示工具执行详情 
+
+/help          # 列出所有斜线命令
+/add-dir       # 添加更多工作目录
+/bug           # 向 Anthropic 报告错误
+/clear         # 清除聊天记录
+/compact       # 压缩上下文
+/config        # 配置菜单
+/cost          # token 花费统计
+/doctor        # 客户端完整性检查
+/exit          # 退出 Claude Code
+/init          # 初始化项目，生成 CLAUDE.md 全局记忆
+/mcp           # 查看 mcp 列表和状态
+/memory        # 编辑记忆
+/model         # 更换模型
+/permissions   # 修改工具权限
+/pr_comments   # 查看 PR 评论
+/review        # 请求代码审查
+/sessions      # 列出 sessions 列表
+/status        # 系统/账户状态
+/terminal-setup # 安装 Shift+Enter 绑定
+/vim           # 切换 vim 模式
+
+
+类别 核心命令  适用场景
+项目管理  /init, /memory, /todos  初始化配置、编辑长期记忆、管理任务清单
+环境控制  /config, /status, /doctor  调整全局设置、查看运行状态、诊断安装问题
+会话控制  /clear, /compact, /rewind  整理上下文、压缩 Token、回退代码或对话状态
+辅助开发  /review, /bug, /sandbox 发起代码审查、报告工具错误、启动安全沙箱执行
+资源分析  /context, /cost, /usage 可视化当前上下文占用、统计 Token 成本及额度
+
+
+用 “@” 标记目标文件，搭配斜杠命令可精准指定交互上下文，提升指令针对性。
+无需保留的历史对话会占用 token，无需使用 “/compact” 压缩，直接用 “/clear” 清空更高效。
+
+
+文件引用：拖动文件时按住 Shift 键，可在 Claude 中正确引用，避免直接打开新标签页。
+图片粘贴：从剪贴板粘贴图片需使用 Control+V，而非 Command+V。
+中断操作：停止 Claude 运行需按 Esc 键，而非 Control+C。
+历史回溯：连续按两次 Esc 键，会显示所有历史消息列表，可快速跳转至目标对话。
+效率工具：启用 context7 和 browsermcp 两大 MCP，context7 可引入最新代码库知识，browsermcp 支持直接打开浏览器查看内容，加速网站类产品开发。
+对话续接：使用 “/resume” 命令可查看所有历史聊天记录，输入对应数字或直接回车，即可继续之前的对话。
+
+
+1. Plan Mode
+
+   按2次 Shift Tab 下方会显示 Plan Mode ，shift+tab 可以自动切换plan mode计划模式，以及给claude权限，先跟AI讨论清楚需求；
+
+2. 换行 Ctrl + J
+
+3. 在命令执行中间也可以补充信息，claude会自行判断与当前命令的执行关系
+
+4. 按ESC可以暂停当前执行
+
+5. 可以写好 claude.md，定好你的工程品味
+
+6. 可以通过 think,think hard,think harder,ultrathink来控制思考深度
+
+
+Ralph Wiggum 插件
+
+对话框中：按2下ESC，清空当前行文本；
+
+CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS
+设置为1，开启多智能体
+
+按 # 可以快速将指令片段添加到cloud的记忆中（仅用于当前项目，或者全局应用）
+
+构建自定义命令库
+只需在.cloud文件夹中新建一个command目录
+
+Context 7
+Supabase
+自主调试和测试前端问题：
+Chrome Devtools
+
+Playwright MCP
+PlaywrightMCP是连接AI与浏览器自动化的桥梁，让AI能直接操作浏览器验证和修复代码。相比传统方式，它通过DOM解析提升响应速度，降低资源消耗。安装只需Node.js/Python环境，配置简单。核心功能包括页面导航、元素操作、截图等，可自动化完成搜索、登录等任务。最佳实践包括明确指令、分步操作和错误处理。常见问题涉及启动失败、元素定位超时等解决方案。
+
+支付方面
+Stripe MCP
+
+Vercel MCP
+Vercel MCP 服务器——一个强大的模型上下文协议(MCP) 服务器，可以无缝管理Vercel 项目，包括部署、域名、环境变量和团队配置。
+
+Sub-Agents
+为任务而非角色定义Sub-Agents
+/agents
+
+项目地址：https://github.com/liuzhao1225/YouDub-webui
+
+
+恢复历史会话
+非交互模式
+Claude Code 提供两个选项来恢复之前的对话：
+claude --continue 或者 claude -c：自动继续最近的对话，无需任何提示。
+claude --resume 或者 claude -r：显示历史对话选择器；
+这两个带参数的命令需要在「非交互模式」下进行，也就是还没有进入 Claude Code。
+交互模式
+如果你已经进入了 Claude Code 会话，想恢复到之前的哪个历史会话，可以使用 /resume 命令恢复历史会话：
+
+编辑记忆文件
+在会话期间使用 /memory 斜杠命令，可以在系统编辑器中打开记忆文件：
+选择一个记忆文件回车进行编辑，其中第一个就是使用 /init 初始化命令生成的，第二个已废弃，第三个是用户级记忆文件。
+比如我们可以修改第三个用户级记忆文件：
+每次请用中文回答我。
+这样设置记忆后，后续所有项目的交互就都是中文回答的了。
+
+
+
+使用ccusage工具来查看消耗情况
+安装 ccusage：
+sudo npm install -g ccusage
+如果要查看自某天开始的消耗：
+ccusage -s 20260201
+如果要实时查看消耗：
+ccusage blocks --live
+
+
+/compact 压缩命令：
+它会清除对话历史记录，但保留上下文中的摘要。
+减少对话上下文大小：当对话历史变得很长时，使用 /compact 可以压缩对话内容，减少令牌使用量。
+手动压缩控制：虽然 Claude Code 默认在上下文超过 95% 容量时自动压缩（可通过 /config 开启/关闭自动压缩），但你可以使用 /compact 手动触发压缩。
+
+建议在上下文变大时定期使用 /compact 手动进行压缩；
+定时使用 clear 命令重置上下文；
+

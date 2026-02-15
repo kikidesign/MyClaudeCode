@@ -1,0 +1,7 @@
+使用ccusage工具来查看消耗情况
+安装 ccusage：
+sudo npm install -g ccusage
+如果要查看自某天开始的消耗：
+ccusage -s 20260201
+如果要实时查看消耗：
+ccusage blocks --live

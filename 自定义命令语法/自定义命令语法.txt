@@ -1,0 +1,26 @@
+自定义命令语法：
+/<prefix>:<command-name> [arguments]
+自定义命令解读：
+
+命令分为用户级和项目级；
+用户级命令所有项目都能用，项目级命令只有当前项目可以用；
+用户级命令放在个人 ~/.claude/commands 目录下，而项目级命令放在当前项目 .claude/commands 目录下；
+使用命令时，用户级命令以 /user: 为前缀，项目级命令 /project: 为前缀，后面跟的是命令文件名称，可级联；
+命令文件支持使用 $ARGUMENTS 参数占位符，在命令后面带上参数，如：/project:test 123 它会用 123 替换命令文件中的 $ARGUMENTS 标记。
+比如如果有 .claude/commands/frontend/component.md 自定义命令，使用方法 就是：/project:frontend:component。
+
+项目级命令
+在当前项目创建自定义命令目录：
+mkdir -p .claude/commands
+创建一个项目级优化命令：
+echo "分析这个项目的性能，并提出三个具体的优化建议。" > .claude/commands/optimize.md
+在 Claude Code 中使用自定义命令：
+/project:optimize
+
+用户级命令
+在个人目录下创建自定义命令目录：
+mkdir -p ~/.claude/commands
+创建一个项目级优化命令：
+echo "用合理描述性信息提交所有变更文件，然后推送到远程仓库。" > ~/.claude/commands/push.md
+在 Claude Code 中使用自定义命令：
+/user:push

@@ -1,0 +1,12 @@
+Claude Code 官方团队分享的10 个 AI 编程技巧
+
+1、使用 git worktree 并行开发
+2、复杂任务多用 Plan 模式
+3、不断迭代 CLAUDE.md/AGENTS.md 文件
+4、创建自定义技能（skills）
+5、让 Claude自己修复 BUG
+6、提升提示词的能力
+7、终端与环境配置
+8、使用子代理
+9、使用 Claude进行数据和分析
+10、用 Claude Code 学习

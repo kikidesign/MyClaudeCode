@@ -1,0 +1,11 @@
+context7
+https://context7.com/dashboard
+
+键名
+ClaudeCode
+
+API密钥
+ctx7sk-9e9befa4-cffa-4502-b87b-ceb07c18897b
+
+claude mcp add --transport http context7 https://mcp.context7.com/mcp \
+  --header "CONTEXT7_API_KEY: ctx7sk-9e9befa4-cffa-4502-b87b-ceb07c18897b"

@@ -1,0 +1,13 @@
+对我来说真正有效的是为任务而非角色定义sub-agents
+
+比如清理和优化代码
+
+比如编写生成文档或从网络收集研究数据
+
+比如审查我的应用程序UI/UX的
+
+https://github.com/edmund-io/edmunds-claude-code
+
+使用YouDub AI翻译配音制作
+项目地址：https://github.com/liuzhao1225/YouDub-webui
+
